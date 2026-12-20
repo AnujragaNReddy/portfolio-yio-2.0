@@ -101,6 +101,52 @@ export const projects = [
     demoLink: "https://device-inspector.onrender.com/",
     repoLink: "https://github.com/AnujragaNReddy/device-inspector-yio",
   },
+  {
+    title: "AutoHub",
+    description:
+      "A car and bike catalogue for web and Android — 400+ vehicles on sale in India with prices, specs, maker photos, side-by-side compare and a 3D showroom, plus a country switch that shows only what is sold there.",
+    tags: ["React", "TypeScript", "Three.js", "Capacitor", "Firebase"],
+    gradient: ["#1d4ed8", "#22d3ee"],
+    emoji: "🚗",
+    demoLink: "https://yolo-autohub.web.app/",
+    repoLink: "https://github.com/AnujragaNReddy/Yolo-AutoMobileMarket",
+  },
+  {
+    title: "MarketLens",
+    description:
+      "A market intelligence platform that explains why stocks move — live prices across the US, India, UK and Japan, ranked global news, and AI analysis of which companies a story affects. Every AI call is scored later against the market on a track-record page.",
+    tags: ["Next.js", "FastAPI", "Python", "Claude API", "TimescaleDB"],
+    gradient: ["#10b981", "#1d4ed8"],
+    emoji: "📈",
+    note: "Private code",
+  },
+  {
+    title: "MeTube",
+    description:
+      "A self-hosted video player with its own \"night studio\" look, powered by NewPipe Extractor — up to 4K playback, background and mini player, queue, subscriptions, playlists and history, with no account or API keys.",
+    tags: ["React", "Java", "Javalin", "SQLite", "Shaka Player"],
+    gradient: ["#a6ff00", "#0f766e"],
+    emoji: "📺",
+    note: "Private code",
+  },
+  {
+    title: "Yolo YouTube Factory",
+    description:
+      "Turns a topic into a researched, narrated and animated video of up to 4K, with captions, thumbnail and metadata. Review steps come before rendering and publishing, and a dashboard covers analytics, comments and channel growth.",
+    tags: ["Python", "FastAPI", "Three.js", "YouTube API", "FFmpeg"],
+    gradient: ["#ef4444", "#7b2ff7"],
+    emoji: "🎬",
+    note: "Private code",
+  },
+  {
+    title: "Yolo Instagram Factory",
+    description:
+      "Writes, animates and scores stickman Reels in Telugu and English, then posts them on a schedule. Its daily news format rejects any name or number that is not in the source article.",
+    tags: ["Python", "FastAPI", "Puppeteer", "Instagram Graph API"],
+    gradient: ["#f97316", "#f72585"],
+    emoji: "🎞️",
+    note: "Private code",
+  },
 ];
 
 export const socials = [

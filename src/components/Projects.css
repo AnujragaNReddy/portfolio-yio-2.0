@@ -104,6 +104,13 @@
   box-shadow: 0 8px 18px rgba(123, 47, 247, 0.3);
 }
 
+.project-note {
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem 0;
+  color: var(--ink-soft);
+}
+
 .project-link--ghost {
   color: var(--accent-violet);
   background: var(--surface-tint);

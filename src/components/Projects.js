@@ -31,7 +31,7 @@ function Projects() {
               onMouseMove={handleTilt}
               onMouseLeave={resetTilt}
               className={`project-card reveal ${isVisible ? 'reveal--visible' : ''}`}
-              style={{ transitionDelay: `${index * 90}ms` }}
+              style={{ transitionDelay: `${(index % 4) * 90}ms` }}
             >
               <div
                 className="project-thumb"
@@ -73,6 +73,7 @@ function Projects() {
                     GitHub ↗
                   </a>
                 )}
+                {project.note && <span className="project-note">{project.note}</span>}
               </div>
             </div>
           ))}
