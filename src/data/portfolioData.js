@@ -121,15 +121,6 @@ export const projects = [
     note: "Private code",
   },
   {
-    title: "MeTube",
-    description:
-      "A self-hosted video player with its own \"night studio\" look, powered by NewPipe Extractor — up to 4K playback, background and mini player, queue, subscriptions, playlists and history, with no account or API keys.",
-    tags: ["React", "Java", "Javalin", "SQLite", "Shaka Player"],
-    gradient: ["#a6ff00", "#0f766e"],
-    emoji: "📺",
-    note: "Private code",
-  },
-  {
     title: "Yolo YouTube Factory",
     description:
       "Turns a topic into a researched, narrated and animated video of up to 4K, with captions, thumbnail and metadata. Review steps come before rendering and publishing, and a dashboard covers analytics, comments and channel growth.",

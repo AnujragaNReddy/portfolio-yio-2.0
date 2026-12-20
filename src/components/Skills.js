@@ -1,40 +1,46 @@
 import useScrollReveal from '../hooks/useScrollReveal';
 import { skills } from '../data/portfolioData';
+import { useStyle } from '../styles/StyleContext';
 import './Skills.css';
 
-function Skills() {
-  const [ref, isVisible] = useScrollReveal();
+/** One row of skills, twice over: the second copy makes the marquee seamless, and styles without a marquee hide it. */
+function SkillRow({ items, side }) {
+  return (
+    <div className={`marquee-row marquee-row--${side}`} style={{ '--n': items.length }}>
+      <div className="marquee-track">
+        {[...items, ...items].map((skill, index) => {
+          const isCopy = index >= items.length;
+          return (
+            <span
+              className={`skill-pill ${side === 'right' ? 'skill-pill--alt' : ''} ${isCopy ? 'skill-pill--copy' : ''}`}
+              key={`${skill}-${index}`}
+              aria-hidden={isCopy || undefined}
+              style={{ '--i': index % items.length }}
+            >
+              {skill}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
+function Skills() {
+  const { copy } = useStyle();
+  const [ref, isVisible] = useScrollReveal();
   const half = Math.ceil(skills.length / 2);
-  const rowOne = skills.slice(0, half);
-  const rowTwo = skills.slice(half);
 
   return (
     <section id="skills" className="skills">
       <div className="skills-inner">
-        <p className="section-eyebrow">What I Do</p>
+        <p className="section-eyebrow">{copy.skills}</p>
         <h2 className="section-title">Skills &amp; Tools</h2>
       </div>
 
       <div className={`skills-marquee reveal ${isVisible ? 'reveal--visible' : ''}`} ref={ref}>
-        <div className="marquee-row marquee-row--left">
-          <div className="marquee-track">
-            {[...rowOne, ...rowOne].map((skill, index) => (
-              <span className="skill-pill" key={`${skill}-${index}`}>
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="marquee-row marquee-row--right">
-          <div className="marquee-track">
-            {[...rowTwo, ...rowTwo].map((skill, index) => (
-              <span className="skill-pill skill-pill--alt" key={`${skill}-${index}`}>
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
+        <SkillRow items={skills.slice(0, half)} side="left" />
+        <SkillRow items={skills.slice(half)} side="right" />
       </div>
     </section>
   );

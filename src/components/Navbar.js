@@ -27,6 +27,11 @@ function Navbar() {
           current = section.id;
         }
       });
+      // The last section can be too short to reach the top, so the end of the page always counts as it.
+      const { scrollHeight } = document.documentElement;
+      if (window.scrollY > 40 && window.innerHeight + window.scrollY >= scrollHeight - 4) {
+        current = LINKS[LINKS.length - 1].id;
+      }
       setActiveId(current);
     };
 

@@ -1,0 +1,158 @@
+/* Blueprint: white lines on cyanotype. Cards are drawing sheets with a title block, and lines draw themselves. */
+[data-style='blueprint'] {
+  --bg: #0c3f94;
+  --fg: #f0f6ff;
+  --muted: #c4d8fb;
+  --acc: #ffd166;
+  --acc-fg: #10254d;
+  --panel: rgba(9, 48, 116, 0.92);
+  --line: rgba(234, 242, 255, 0.55);
+  --body: 'Share Tech Mono', Consolas, monospace;
+  --display: 'Saira Condensed', 'Arial Narrow', sans-serif;
+}
+
+/* A sheet border around the window, like a drawing frame */
+[data-style='blueprint'] .home::after {
+  content: '';
+  position: fixed;
+  inset: 12px;
+  z-index: 90;
+  border: 1.5px solid rgba(234, 242, 255, 0.5);
+  outline: 1px solid rgba(234, 242, 255, 0.25);
+  outline-offset: 4px;
+  pointer-events: none;
+}
+
+[data-style='blueprint'] .navbar { padding: 12px 16px 0; }
+[data-style='blueprint'] .navbar--scrolled { background: #0a3782; }
+
+[data-style='blueprint'] .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+[data-style='blueprint'] .hero-content { grid-column: 1; grid-row: 1; max-width: none; }
+[data-style='blueprint'] .hero-art { grid-column: 2; grid-row: 1; }
+[data-style='blueprint'] .hero-eyebrow { letter-spacing: 0.12em; color: var(--muted); }
+[data-style='blueprint'] .hero-eyebrow::after { content: ''; display: inline-block; width: 90px; height: 1px; margin-left: 1rem; vertical-align: middle; background: var(--fg); transform-origin: left; animation: bpRule 1s ease 0.3s backwards; }
+
+@keyframes bpRule {
+  from { transform: scaleX(0); }
+}
+
+[data-style='blueprint'] .hero-name {
+  font-size: clamp(4rem, 11vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.86;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+}
+
+/* Outline first, then each letter is filled in */
+[data-style='blueprint'] .hero-letter { animation: bpFill 0.5s ease calc(0.9s + var(--i) * 70ms) forwards; }
+
+@keyframes bpFill {
+  to { color: #f0f6ff; }
+}
+
+[data-style='blueprint'] .hero-role { justify-content: flex-start; font-weight: 400; }
+[data-style='blueprint'] .hero-tagline { margin-left: 0; color: var(--muted); }
+[data-style='blueprint'] .hero-actions { justify-content: flex-start; }
+[data-style='blueprint'] .hero-scroll-cue { display: none; }
+
+[data-style='blueprint'] .art-drawing { width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--fg); stroke-width: 1.6; }
+[data-style='blueprint'] .art-drawing text { fill: var(--acc); stroke: none; font-size: 13px; font-family: var(--body); animation: bpFade 0.6s ease 2.2s backwards; }
+[data-style='blueprint'] .draw > * { stroke-dasharray: 1; animation: bpDraw 1.5s ease-in-out backwards; }
+[data-style='blueprint'] .draw > *:nth-child(n + 2) { animation-delay: 0.35s; }
+[data-style='blueprint'] .draw > *:nth-child(n + 6) { animation-delay: 0.8s; }
+[data-style='blueprint'] .draw > *:nth-child(n + 9) { animation-delay: 1.2s; }
+[data-style='blueprint'] .measure path { stroke: var(--acc); stroke-width: 1; stroke-dasharray: 1; animation: bpDraw 1.2s ease 1.5s backwards; }
+[data-style='blueprint'] .spin { transform-origin: 366px 342px; animation: bpTurn 22s linear infinite; stroke: var(--acc); }
+[data-style='blueprint'] .solid { animation: bpPulse 3s ease-in-out infinite; transform-origin: 366px 342px; }
+
+@keyframes bpDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes bpFade {
+  from { opacity: 0; }
+}
+
+@keyframes bpTurn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bpPulse {
+  50% { transform: scale(1.25); }
+}
+
+[data-style='blueprint'] .btn { border-width: 1.5px; }
+[data-style='blueprint'] .btn--primary { border-color: var(--acc); }
+[data-style='blueprint'] .btn--ghost { border-style: dashed; }
+[data-style='blueprint'] .btn--ghost:hover { border-style: solid; background: var(--fg); color: var(--bg); }
+
+[data-style='blueprint'] .section-eyebrow { letter-spacing: 0.1em; font-weight: 400; }
+[data-style='blueprint'] .section-title { font-size: clamp(2.4rem, 5.5vw, 4rem); font-weight: 800; line-height: 0.98; text-transform: uppercase; }
+
+[data-style='blueprint'] .about-avatar { position: relative; border: 1.5px solid var(--fg); border-radius: 50%; font-size: 4.2rem; font-weight: 600; }
+[data-style='blueprint'] .about-avatar::before,
+[data-style='blueprint'] .about-avatar::after { content: ''; position: absolute; background: var(--acc); }
+[data-style='blueprint'] .about-avatar::before { width: 130%; height: 1px; left: -15%; top: 50%; opacity: 0.6; }
+[data-style='blueprint'] .about-avatar::after { height: 130%; width: 1px; top: -15%; left: 50%; opacity: 0.6; }
+[data-style='blueprint'] .about-stat { padding-left: 0.9rem; border-left: 1.5px solid var(--acc); }
+[data-style='blueprint'] .about-stat-number { font-size: 2.8rem; line-height: 1; }
+
+[data-style='blueprint'] .reveal { opacity: 0; clip-path: polygon(0 0, 0 0, 0 0); transition: clip-path 1s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.3s; }
+[data-style='blueprint'] .reveal--visible { opacity: 1; clip-path: polygon(-60px -60px, calc(200% + 120px) -60px, -60px calc(200% + 120px)); }
+
+/* Parts list */
+[data-style='blueprint'] .skills-inner,
+[data-style='blueprint'] .projects-inner { text-align: left; max-width: 1100px; }
+[data-style='blueprint'] .skills-marquee { flex-direction: row; gap: 0; align-items: flex-start; counter-reset: part; margin-top: 1.5rem; }
+[data-style='blueprint'] .marquee-row { flex: 1; min-width: 0; }
+[data-style='blueprint'] .marquee-track { flex-direction: column; gap: 0; border: 1.5px solid var(--line); }
+[data-style='blueprint'] .marquee-row + .marquee-row .marquee-track { border-left: 0; }
+[data-style='blueprint'] .skill-pill { counter-increment: part; display: flex; align-items: center; padding: 0; border-bottom: 1px solid var(--line); font-weight: 400; font-size: 1.05rem; line-height: 2.7rem; transition: background 0.2s, color 0.2s, padding 0.3s; }
+[data-style='blueprint'] .skill-pill::before { content: counter(part, decimal-leading-zero); width: 3.4rem; margin-right: 1rem; text-align: center; border-right: 1px solid var(--line); color: var(--acc); }
+[data-style='blueprint'] .skill-pill:hover { transform: none; background: var(--fg); color: #0c3f94; }
+[data-style='blueprint'] .skill-pill:hover::before { color: inherit; }
+
+[data-style='blueprint'] .projects-grid { gap: 2.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
+[data-style='blueprint'] .project-card { border: 1.5px solid var(--fg); overflow: visible; transform: none !important; }
+[data-style='blueprint'] .project-card::before { content: 'DWG ' attr(data-number); position: absolute; top: 0; left: 0; z-index: 1; padding: 0.25rem 0.6rem; font-size: 0.8rem; background: var(--fg); color: #0c3f94; }
+/* A dimension line measures the sheet when you point at it */
+[data-style='blueprint'] .project-card::after { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 9px; border: solid var(--acc); border-width: 0 1.5px; background: linear-gradient(var(--acc), var(--acc)) center / 100% 1.5px no-repeat; transform: scaleX(0); transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1); }
+[data-style='blueprint'] .project-card:hover::after { transform: scaleX(1); }
+[data-style='blueprint'] .project-thumb { height: 140px; background: repeating-linear-gradient(45deg, rgba(234, 242, 255, 0.2) 0 1px, transparent 1px 9px) !important; border-bottom: 1.5px solid var(--fg); font-size: 3.6rem; }
+[data-style='blueprint'] .project-thumb span { filter: grayscale(1) brightness(1.5) contrast(1.1); transition: filter 0.4s, transform 0.5s; }
+[data-style='blueprint'] .project-card:hover .project-thumb { transform: none; }
+[data-style='blueprint'] .project-card:hover .project-thumb span { filter: none; transform: scale(1.18); }
+[data-style='blueprint'] .project-title { font-size: 1.7rem; font-weight: 800; text-transform: uppercase; line-height: 1; }
+[data-style='blueprint'] .project-links { margin: 1.1rem 0 0; gap: 0; border-top: 1.5px solid var(--fg); }
+[data-style='blueprint'] .project-link,
+[data-style='blueprint'] .project-note { flex: 1; text-align: center; padding: 0.75rem 0.5rem; white-space: nowrap; }
+[data-style='blueprint'] .project-link:hover { transform: none; background: var(--fg); color: #0c3f94; }
+[data-style='blueprint'] .project-link--ghost { box-shadow: none; }
+
+[data-style='blueprint'] .contact-inner { max-width: 760px; padding: 3rem 2rem; border: 1.5px solid var(--fg); background: var(--panel); }
+[data-style='blueprint'] .contact-title { font-weight: 800; text-transform: uppercase; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 0.95; }
+[data-style='blueprint'] .footer { padding-inline: 2.5rem; }
+
+@media (max-width: 860px) {
+  [data-style='blueprint'] .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 7rem; }
+  [data-style='blueprint'] .hero-art { grid-column: 1; grid-row: 2; max-width: 360px; }
+  [data-style='blueprint'] .home::after { inset: 6px; outline: 0; }
+}
+
+@media (max-width: 560px) {
+  [data-style='blueprint'] .skills-marquee { flex-direction: column; }
+  [data-style='blueprint'] .marquee-row { width: 100%; }
+  [data-style='blueprint'] .marquee-row + .marquee-row .marquee-track { border-left: 1.5px solid var(--line); border-top: 0; }
+}

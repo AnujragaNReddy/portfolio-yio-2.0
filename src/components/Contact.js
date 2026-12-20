@@ -1,6 +1,7 @@
 import useScrollReveal from '../hooks/useScrollReveal';
 import useMagnetic from '../hooks/useMagnetic';
 import { profile, socials } from '../data/portfolioData';
+import { useStyle } from '../styles/StyleContext';
 import './Contact.css';
 
 const ICONS = {
@@ -22,6 +23,7 @@ const ICONS = {
 };
 
 function Contact() {
+  const { copy } = useStyle();
   const [ref, isVisible] = useScrollReveal();
   const buttonRef = useMagnetic();
 
@@ -31,7 +33,7 @@ function Contact() {
       <div className="contact-blob contact-blob--two" />
 
       <div className={`contact-inner reveal ${isVisible ? 'reveal--visible' : ''}`} ref={ref}>
-        <p className="section-eyebrow section-eyebrow--light">Let&apos;s Talk</p>
+        <p className="section-eyebrow section-eyebrow--light">{copy.contact}</p>
         <h2 className="contact-title">Got an idea? Let&apos;s build it together.</h2>
         <p className="contact-body">
           I&apos;m currently open to freelance projects and full-time roles. Reach out and let&apos;s make

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import useScrollReveal from '../hooks/useScrollReveal';
 import { profile } from '../data/portfolioData';
+import { useStyle } from '../styles/StyleContext';
 import './About.css';
 
 function StatItem({ stat, isActive }) {
@@ -41,6 +42,7 @@ function StatItem({ stat, isActive }) {
 }
 
 function About() {
+  const { copy } = useStyle();
   const [ref, isVisible] = useScrollReveal();
 
   return (
@@ -50,7 +52,7 @@ function About() {
           {profile.initials}
         </div>
         <div className="about-text">
-          <p className="section-eyebrow">About Me</p>
+          <p className="section-eyebrow">{copy.about}</p>
           <h2 className="section-title">Design-minded developer, detail-obsessed builder.</h2>
           <p className="about-body">{profile.bio}</p>
           <div className="about-stats">

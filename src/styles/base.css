@@ -1,0 +1,264 @@
+/* Applies to every style except the original. :where() keeps these rules as weak as a single class, so each style's own
+   rules always win. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+:where(html:not([data-style='aurora'])) {
+  --bg: #fff;
+  --fg: #111;
+  --muted: #555;
+  --acc: #06f;
+  --acc-fg: #fff;
+  --panel: #fff;
+  --line: #ccc;
+  --radius: 0px;
+  --body: system-ui, sans-serif;
+  --display: var(--body);
+  background: var(--bg);
+}
+
+:where(html:not([data-style='aurora'])) body {
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--body);
+}
+
+:where(html:not([data-style='aurora'])) button {
+  font-family: inherit;
+}
+
+:where(html:not([data-style='aurora'])) ::selection {
+  background: var(--acc);
+  color: var(--acc-fg);
+}
+
+:where(html:not([data-style='aurora'])) :is(a, button):focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 3px;
+}
+
+:where(html:not([data-style='aurora'])) .hero::before,
+:where(html:not([data-style='aurora'])) .hero::after,
+:where(html:not([data-style='aurora'])) .contact::before,
+:where(html:not([data-style='aurora'])) .contact::after {
+  content: none;
+}
+
+:where(html:not([data-style='aurora'])) .hero-blob,
+:where(html:not([data-style='aurora'])) .contact-blob {
+  display: none;
+}
+
+:where(html:not([data-style='aurora'])) .hero,
+:where(html:not([data-style='aurora'])) .about,
+:where(html:not([data-style='aurora'])) .skills,
+:where(html:not([data-style='aurora'])) .projects,
+:where(html:not([data-style='aurora'])) .contact,
+:where(html:not([data-style='aurora'])) .footer {
+  background: none;
+  color: var(--fg);
+}
+
+:where(html:not([data-style='aurora'])) .hero-content,
+:where(html:not([data-style='aurora'])) .contact-inner {
+  color: inherit;
+}
+
+:where(html:not([data-style='aurora'])) .hero-name,
+:where(html:not([data-style='aurora'])) .contact-title,
+:where(html:not([data-style='aurora'])) .about-stat-number {
+  background: none;
+  color: inherit;
+  animation: none;
+  font-family: var(--display);
+}
+
+:where(html:not([data-style='aurora'])) .section-title,
+:where(html:not([data-style='aurora'])) .project-title,
+:where(html:not([data-style='aurora'])) .navbar-brand {
+  font-family: var(--display);
+}
+
+/* The space between the two words sits inside the first one, so keep it when letters become blocks. */
+:where(html:not([data-style='aurora'])) .hero-word {
+  display: inline-block;
+  white-space: pre;
+}
+
+:where(html:not([data-style='aurora'])) .hero-letter {
+  display: inline-block;
+}
+
+:where(html:not([data-style='aurora'])) .hero-role,
+:where(html:not([data-style='aurora'])) .section-eyebrow {
+  color: var(--acc);
+}
+
+:where(html:not([data-style='aurora'])) .hero-tagline,
+:where(html:not([data-style='aurora'])) .hero-eyebrow,
+:where(html:not([data-style='aurora'])) .contact-body {
+  opacity: 1;
+}
+
+:where(html:not([data-style='aurora'])) .about-body,
+:where(html:not([data-style='aurora'])) .about-stat,
+:where(html:not([data-style='aurora'])) .project-desc,
+:where(html:not([data-style='aurora'])) .project-note {
+  color: var(--muted);
+}
+
+:where(html:not([data-style='aurora'])) .hero-art {
+  pointer-events: none;
+}
+
+:where(html:not([data-style='aurora'])) .hero-scroll-cue {
+  border-color: var(--fg);
+}
+
+:where(html:not([data-style='aurora'])) .hero-scroll-cue span {
+  background: var(--fg);
+}
+
+/* navigation */
+:where(html:not([data-style='aurora'])) .navbar--scrolled {
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 1px 0 var(--line);
+}
+
+:where(html:not([data-style='aurora'])) .navbar .navbar-brand,
+:where(html:not([data-style='aurora'])) .navbar .navbar-link {
+  color: var(--fg);
+}
+
+:where(html:not([data-style='aurora'])) .navbar-brand-accent {
+  color: var(--acc);
+}
+
+:where(html:not([data-style='aurora'])) .navbar .navbar-link {
+  border-radius: var(--radius);
+}
+
+:where(html:not([data-style='aurora'])) .navbar .navbar-link:hover,
+:where(html:not([data-style='aurora'])) .navbar .navbar-link--active {
+  background: var(--acc);
+  color: var(--acc-fg);
+}
+
+:where(html:not([data-style='aurora'])) .navbar .navbar-toggle span {
+  background: var(--fg);
+}
+
+/* shared pieces */
+:where(html:not([data-style='aurora'])) .btn {
+  border-radius: var(--radius);
+}
+
+:where(html:not([data-style='aurora'])) .btn--primary,
+:where(html:not([data-style='aurora'])) .btn--primary:hover {
+  background: var(--acc);
+  color: var(--acc-fg);
+  box-shadow: none;
+}
+
+:where(html:not([data-style='aurora'])) .btn--ghost,
+:where(html:not([data-style='aurora'])) .btn--ghost:hover {
+  background: none;
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+:where(html:not([data-style='aurora'])) .about-avatar,
+:where(html:not([data-style='aurora'])) .skill-pill,
+:where(html:not([data-style='aurora'])) .project-card,
+:where(html:not([data-style='aurora'])) .project-card:hover {
+  background: var(--panel);
+  color: var(--fg);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+:where(html:not([data-style='aurora'])) .about-avatar {
+  font-family: var(--display);
+}
+
+:where(html:not([data-style='aurora'])) .project-tag {
+  background: none;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+:where(html:not([data-style='aurora'])) .project-link,
+:where(html:not([data-style='aurora'])) .project-link:hover {
+  background: var(--acc);
+  color: var(--acc-fg);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+:where(html:not([data-style='aurora'])) .project-link--ghost,
+:where(html:not([data-style='aurora'])) .project-link--ghost:hover {
+  background: none;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--fg);
+}
+
+:where(html:not([data-style='aurora'])) .contact-social-link,
+:where(html:not([data-style='aurora'])) .contact-social-link:hover {
+  color: var(--fg);
+  background: none;
+  border-color: var(--fg);
+  border-radius: var(--radius);
+}
+
+:where(html:not([data-style='aurora'])) .footer-top {
+  color: var(--fg);
+}
+
+/* Room for the floating picker at the end of the page */
+.footer {
+  padding-bottom: 5.5rem;
+}
+
+/* Entrances: styles animate translate/scale/rotate, which leaves `transform` free for the pointer effects. */
+:where(html:not([data-style='aurora'])) .reveal {
+  transform: none;
+}
+
+/* Styles without a marquee show each skill once, wrapped. */
+:where([data-style='terminal'], [data-style='blueprint'], [data-style='arcade'], [data-style='desktop'], [data-style='scrapbook'], [data-style='ink'], [data-style='orbit']) .skill-pill--copy {
+  display: none !important;
+}
+
+:where([data-style='terminal'], [data-style='blueprint'], [data-style='arcade'], [data-style='desktop'], [data-style='scrapbook'], [data-style='ink'], [data-style='orbit']) .marquee-track {
+  animation: none !important;
+  width: auto;
+  flex-wrap: wrap;
+}
+
+:where([data-style='terminal'], [data-style='blueprint'], [data-style='arcade'], [data-style='desktop'], [data-style='scrapbook'], [data-style='ink'], [data-style='orbit']) .skills-marquee {
+  -webkit-mask-image: none;
+  mask-image: none;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 0 1.5rem;
+}
+
+:where([data-style='terminal'], [data-style='blueprint'], [data-style='arcade'], [data-style='desktop'], [data-style='scrapbook'], [data-style='ink'], [data-style='orbit']) .marquee-row {
+  overflow: visible;
+}
+
+/* The phone menu opens on a solid sheet in the style's own colours. */
+@media (max-width: 720px) {
+  :where(html:not([data-style='aurora'])) .navbar-links {
+    background: var(--bg);
+  }
+}

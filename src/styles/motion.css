@@ -1,0 +1,30 @@
+/* Last word: visitors who ask their device for less motion get every style at rest, with nothing hidden. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-style='aurora']) .home *,
+  html:not([data-style='aurora']) .home *::before,
+  html:not([data-style='aurora']) .home *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+
+  html:not([data-style='aurora']) .home .reveal {
+    opacity: 1;
+    clip-path: none;
+    translate: none;
+    scale: none;
+    filter: none;
+  }
+
+  /* With the marquee stopped, the list wraps so every skill can be read. */
+  html:not([data-style='aurora'], [data-style='orbit']) .marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  html:not([data-style='aurora']) .skill-pill--copy {
+    display: none;
+  }
+}

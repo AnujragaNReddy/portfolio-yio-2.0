@@ -2,6 +2,8 @@
 
 Nagarjuna Reddy's personal portfolio — a React single-page site with an animated aurora-themed hero, scroll-reveal sections, typewriter role text, magnetic buttons, 3D-tilt project cards, and a skills marquee.
 
+It ships with 11 looks — Aurora (the original) plus Terminal, Blueprint, Comic, Swiss, Arcade, Desktop, Scrapbook, Synthwave, Orbit and Ink garden — switched with the picker in the bottom-right corner. The choice is remembered, and `?style=comic` links straight to one.
+
 **Live:** https://nagarjuna-portfolio-vue9.onrender.com/
 
 ## Stack
@@ -18,6 +20,7 @@ src/
   data/         portfolioData.js — name, bio, skills, projects, social links
   hooks/        useScrollReveal, useMagnetic, useTypewriter
   pages/        Home.js — composes all sections
+  styles/       registry.js — the list of looks; one CSS file per look; backdrops.js — the animated canvases
 ```
 
 Edit [src/data/portfolioData.js](src/data/portfolioData.js) to update profile info, skills, or projects.

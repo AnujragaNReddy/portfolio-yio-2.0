@@ -1,0 +1,14 @@
+/* The ten extra styles. base.css clears the original look's decoration and rebuilds the page from a few variables;
+   each style then sets those variables and adds its own layout and motion. */
+@import './base.css';
+@import './terminal.css';
+@import './blueprint.css';
+@import './comic.css';
+@import './swiss.css';
+@import './arcade.css';
+@import './desktop.css';
+@import './scrapbook.css';
+@import './synthwave.css';
+@import './orbit.css';
+@import './ink.css';
+@import './motion.css';
